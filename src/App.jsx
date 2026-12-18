@@ -1,12 +1,72 @@
 import { useEffect, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowUp,
+  ArrowUpRight,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  Cpu,
+  FileCheck2,
+  Globe,
+  GraduationCap,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  Wrench,
+} from "lucide-react";
+
+const allProjectMedia = import.meta.glob(
+  "../*/*.{png,jpg,jpeg,webp,gif,svg,PNG,JPG,JPEG,WEBP,GIF,SVG}",
+  {
+    eager: true,
+    import: "default",
+  }
+);
+
+function getProjectMedia(folderName) {
+  let logo = null;
+  const images = [];
+  const prefix = `../${folderName}/`;
+  for (const [path, url] of Object.entries(allProjectMedia)) {
+    if (!path.startsWith(prefix)) continue;
+    const fullName = path.slice(prefix.length);
+    const caption = fullName.replace(/\.[^/.]+$/, "") || "Dokumentasi";
+    if (caption.toLowerCase() === "logo" && !logo) {
+      logo = url;
+    } else {
+      images.push({ url, caption });
+    }
+  }
+  return { logo, images };
+}
+
+const bsjMedia = getProjectMedia("BSJ");
+const permataMedia = getProjectMedia("Permata Bank");
+const pmMedia = getProjectMedia("Preventive Maintenance");
+const docControlMedia = getProjectMedia("Document Control");
+const appleSQuantumMedia = getProjectMedia(
+  "Apple Developer Academy @ S-Quantum Engine"
+);
+const appleCiputraMedia = getProjectMedia(
+  "Apple Developer Academy @ Universitas Ciputra"
+);
+const appleBinusMedia = getProjectMedia("Apple Developer Academy @ BINUS");
+const briDcimMedia = getProjectMedia("PT Bank Rakyat Indonesia ( DCIM )");
+const pdgMedia = getProjectMedia("Princeton Digital Group (All Site)");
 
 const PROJECTS = [
   {
     id: 1,
     category: "bms",
+    folderName: "BSJ",
+    logo: bsjMedia.logo,
+    images: bsjMedia.images,
     thumb: "British School Jakarta",
     title: "British School Jakarta, Middle Years",
     role: "Site Supervisor",
+    year: "2026",
     jobdesk: [
       "Merakit panel DDC (Direct Digital Control) dan melakukan terminasi sensor serta perangkat terkait dengan akurasi tinggi.",
       "Melakukan Testing & Commissioning serta IST (Integrated Systems Testing) untuk memastikan seluruh sistem terintegrasi dan berfungsi sesuai standar proyek.",
@@ -14,10 +74,126 @@ const PROJECTS = [
     tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning", "IST"],
   },
   {
+    id: 4,
+    category: "bms",
+    folderName: "Permata Bank",
+    logo: permataMedia.logo,
+    images: permataMedia.images,
+    thumb: "Permata Bank",
+    title: "Permata Bank",
+    role: "Site Supervisor",
+    year: "2026",
+    jobdesk: [
+      "Instalasi, penarikan kabel, dan terminasi perangkat sistem BMS / BAS sesuai standar teknis proyek.",
+      "Testing & Commissioning serta memastikan sistem monitoring dan otomasi gedung berjalan optimal.",
+    ],
+    tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning"],
+  },
+  {
+    id: 5,
+    category: "bms",
+    folderName: "Apple Developer Academy @ S-Quantum Engine",
+    logo: appleSQuantumMedia.logo,
+    images: appleSQuantumMedia.images,
+    thumb: "Apple Developer Academy @ S-Quantum Engine",
+    title: "Apple Developer Academy @ S-Quantum Engine",
+    role: "Site Supervisor",
+    year: "2026",
+    jobdesk: [
+      "Instalasi perangkat sistem BMS / BAS, penarikan kabel, dan terminasi sensor sesuai spesifikasi teknis proyek.",
+      "Testing & Commissioning untuk memastikan integrasi sistem berjalan sesuai standar.",
+    ],
+    tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning"],
+  },
+  {
+    id: 6,
+    category: "bms",
+    folderName: "Apple Developer Academy @ Universitas Ciputra",
+    logo: appleCiputraMedia.logo,
+    images: appleCiputraMedia.images,
+    thumb: "Apple Developer Academy @ Universitas Ciputra",
+    title: "Apple Developer Academy @ Universitas Ciputra",
+    role: "Site Supervisor",
+    year: "2026",
+    jobdesk: [
+      "Instalasi perangkat sistem BMS / BAS, penarikan kabel, dan terminasi sensor sesuai spesifikasi teknis proyek.",
+      "Testing & Commissioning untuk memastikan integrasi sistem berjalan sesuai standar.",
+    ],
+    tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning"],
+  },
+  {
+    id: 7,
+    category: "bms",
+    folderName: "Apple Developer Academy @ BINUS",
+    logo: appleBinusMedia.logo,
+    images: appleBinusMedia.images,
+    thumb: "Apple Developer Academy @ BINUS",
+    title: "Apple Developer Academy @ BINUS",
+    role: "Site Supervisor",
+    year: "2026",
+    jobdesk: [
+      "Instalasi perangkat sistem BMS / BAS, penarikan kabel, dan terminasi sensor sesuai spesifikasi teknis proyek.",
+      "Testing & Commissioning untuk memastikan integrasi sistem berjalan sesuai standar.",
+    ],
+    tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning"],
+  },
+  {
+    id: 8,
+    category: "bms",
+    folderName: "PT Bank Rakyat Indonesia ( DCIM )",
+    logo: briDcimMedia.logo,
+    images: briDcimMedia.images,
+    thumb: "PT Bank Rakyat Indonesia ( DCIM )",
+    title: "PT Bank Rakyat Indonesia ( DCIM )",
+    role: "Site Supervisor",
+    year: "2026",
+    jobdesk: [
+      "Instalasi perangkat sistem Data Center Infrastructure Management (DCIM) / BMS, penarikan kabel, dan terminasi sensor.",
+      "Testing & Commissioning untuk memastikan sistem monitoring data center berjalan optimal.",
+    ],
+    tags: ["DCIM", "BMS / BAS", "Testing & Commissioning"],
+  },
+  {
+    id: 9,
+    category: "bms",
+    folderName: "Princeton Digital Group (All Site)",
+    logo: pdgMedia.logo,
+    images: pdgMedia.images,
+    thumb: "Princeton Digital Group (All Site)",
+    title: "Princeton Digital Group (All Site)",
+    role: "Site Supervisor",
+    year: "2026",
+    jobdesk: [
+      "Instalasi perangkat sistem BMS / BAS, penarikan kabel, dan terminasi sensor di seluruh site sesuai standar data center.",
+      "Testing & Commissioning serta preventive maintenance untuk menjaga keandalan sistem.",
+    ],
+    tags: ["BMS / BAS", "Data Center", "Testing & Commissioning"],
+  },
+  {
+    id: 3,
+    category: "bms",
+    folderName: "Preventive Maintenance",
+    logo: pmMedia.logo,
+    images: pmMedia.images,
+    thumb: "Preventive Maintenance",
+    title: "Preventive Maintenance Sistem BMS / BAS",
+    role: "Site Supervisor",
+    year: "2026",
+    jobdesk: [
+      "Melaksanakan preventive maintenance berkala pada perangkat BMS/BAS, sensor, dan panel DDC untuk memastikan keandalan serta performa sistem berjalan optimal.",
+    ],
+    tags: ["BMS / BAS", "Preventive Maintenance", "Panel DDC"],
+  },
+  {
     id: 2,
     category: "bms",
-    thumb: "Proyek Document Control",
+    folderName: "Document Control",
+    logo: docControlMedia.logo,
+    images: docControlMedia.images,
+    thumb: "Document Control",
     title: "Document Control & Cross-Check Shop Drawing",
+    role: "Project Administrator",
+    year: "2026",
     description:
       "Pengelolaan dokumen teknis lintas proyek serta verifikasi posisi sensor antara shop drawing dengan kondisi aktual di lapangan.",
     tags: ["Document Control", "Shop Drawing"],
@@ -25,11 +201,16 @@ const PROJECTS = [
 ];
 
 export default function App() {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("theme") || "dark"
-  );
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [filter, setFilter] = useState("all");
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [projectSlideIndex, setProjectSlideIndex] = useState(0);
+  const [isTrackTransitioning, setIsTrackTransitioning] = useState(true);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [touchStartX, setTouchStartX] = useState(null);
+  const [activeProjectId, setActiveProjectId] = useState(() => {
+    const match = window.location.hash.match(/^#project\/(\d+)$/);
+    return match ? Number(match[1]) : null;
+  });
+  const [slideIndex, setSlideIndex] = useState(0);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -38,168 +219,389 @@ export default function App() {
   const [formStatus, setFormStatus] = useState({ text: "", type: "" });
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+    const handleScroll = () => setShowScrollTop(window.scrollY > 400);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  useEffect(() => {
+    if (isCarouselPaused || activeProjectId !== null || PROJECTS.length <= 1) {
+      return;
+    }
+    const timer = setInterval(() => {
+      setIsTrackTransitioning(true);
+      setProjectSlideIndex((prev) => prev + 1);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [isCarouselPaused, activeProjectId]);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const match = window.location.hash.match(/^#project\/(\d+)$/);
+      if (match) {
+        setActiveProjectId(Number(match[1]));
+        setSlideIndex(0);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        setActiveProjectId(null);
+      }
+    };
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  const selectedProject =
+    PROJECTS.find((p) => p.id === activeProjectId) || null;
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        closeProjectPage();
+      } else if (e.key === "ArrowRight" && selectedProject.images.length > 0) {
+        setSlideIndex((prev) => (prev + 1) % selectedProject.images.length);
+      } else if (e.key === "ArrowLeft" && selectedProject.images.length > 0) {
+        setSlideIndex(
+          (prev) =>
+            (prev - 1 + selectedProject.images.length) %
+            selectedProject.images.length
+        );
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedProject]);
+
+  const openProjectPage = (project) => {
+    window.location.hash = `project/${project.id}`;
+    setActiveProjectId(project.id);
+    setSlideIndex(0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const filteredProjects = PROJECTS.filter(
-    (project) => filter === "all" || project.category === filter
-  );
+  const closeProjectPage = () => {
+    window.location.hash = "projects";
+    setActiveProjectId(null);
+  };
+
+  const trackProjects = [...PROJECTS, ...PROJECTS];
+
+  const handleTrackTransitionEnd = () => {
+    if (projectSlideIndex >= PROJECTS.length) {
+      setIsTrackTransitioning(false);
+      setProjectSlideIndex(projectSlideIndex % PROJECTS.length);
+    }
+  };
+
+  useEffect(() => {
+    if (!isTrackTransitioning) {
+      const id = requestAnimationFrame(() => {
+        requestAnimationFrame(() => setIsTrackTransitioning(true));
+      });
+      return () => cancelAnimationFrame(id);
+    }
+  }, [isTrackTransitioning]);
+
+  const nextProjectSlide = () => {
+    if (PROJECTS.length <= 1) return;
+    setIsTrackTransitioning(true);
+    setProjectSlideIndex((prev) => prev + 1);
+  };
+
+  const prevProjectSlide = () => {
+    if (PROJECTS.length <= 1) return;
+    if (projectSlideIndex === 0) {
+      setIsTrackTransitioning(false);
+      setProjectSlideIndex(PROJECTS.length);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsTrackTransitioning(true);
+          setProjectSlideIndex(PROJECTS.length - 1);
+        });
+      });
+    } else {
+      setIsTrackTransitioning(true);
+      setProjectSlideIndex((prev) => prev - 1);
+    }
+  };
+
+  const handleProjectTouchStart = (e) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleProjectTouchEnd = (e) => {
+    if (touchStartX === null) return;
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (diff > 40) {
+      nextProjectSlide();
+    } else if (diff < -40) {
+      prevProjectSlide();
+    }
+    setTouchStartX(null);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const { name, email, message } = formData;
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setFormStatus({
-        text: "Harap lengkapi semua kolom.",
-        type: "error",
-      });
+      setFormStatus({ text: "Harap lengkapi semua kolom.", type: "error" });
       return;
     }
     setFormStatus({
-      text: `Terima kasih, ${name.trim()}! Pesan Anda siap dikirim (simulasi).`,
+      text: `Terima kasih, ${name.trim()}. Pesan Anda siap dikirim (simulasi).`,
       type: "success",
     });
     setFormData({ name: "", email: "", message: "" });
   };
 
   return (
-    <>
-      {/* Navbar */}
-      <header className="navbar">
-        <div className="container nav-container">
-          <a href="#home" className="logo">
-            Anshar<span>.</span>
+    <div className="page-shell">
+      {/* Floating Top Bar */}
+      <header className="topbar">
+        <div className="container topbar-inner">
+          <a
+            href="#home"
+            className="brand mono"
+            onClick={() => setActiveProjectId(null)}
+          >
+            anshar<span className="brand-dot">.</span>moeri
           </a>
-
-          <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
-            {[
-              ["#home", "Beranda"],
-              ["#about", "Profil"],
-              ["#experience", "Pengalaman"],
-              ["#projects", "Proyek"],
-              ["#skills", "Keahlian"],
-              ["#education", "Pendidikan"],
-              ["#contact", "Kontak"],
-            ].map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className="nav-link"
-                onClick={() => setMenuOpen(false)}
-              >
-                {label}
-              </a>
-            ))}
+          <nav className="topbar-nav">
+            <a href="#experience" onClick={() => setActiveProjectId(null)}>
+              Pengalaman
+            </a>
+            <a href="#projects" onClick={() => setActiveProjectId(null)}>
+              Proyek
+            </a>
+            <a href="#skills" onClick={() => setActiveProjectId(null)}>
+              Keahlian
+            </a>
+            <a href="#contact" onClick={() => setActiveProjectId(null)}>
+              Kontak
+            </a>
           </nav>
-
-          <div className="nav-actions">
-            <button
-              onClick={toggleTheme}
-              className="icon-btn"
-              aria-label="Ganti Tema"
-            >
-              {theme === "dark" ? "🌙" : "☀️"}
-            </button>
-            <button
-              onClick={() => setMenuOpen((prev) => !prev)}
-              className="icon-btn menu-btn"
-              aria-label="Buka Menu"
-            >
-              ☰
-            </button>
-          </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section id="home" className="hero">
-        <div className="container hero-content">
-          <p className="hero-greeting">Halo, saya</p>
-          <h1 className="hero-title">Anshar Naufal Moeri</h1>
-          <h2 className="hero-subtitle">
-            Site Supervisor &amp; Project Administrator · Building Automation
-            System
-          </h2>
-          <p className="hero-desc">
-            Profesional di bidang Building Monitoring System (BMS) dan Building
-            Automation System (BAS) dengan pengalaman langsung di lapangan
-            maupun administrasi proyek. Berdomisili di Bintaro, Indonesia.
-          </p>
-          <div className="hero-buttons">
-            <a href="#experience" className="btn btn-primary">
-              Lihat Pengalaman
-            </a>
-            <a href="#contact" className="btn btn-outline">
-              Hubungi Saya
-            </a>
-          </div>
-        </div>
-      </section>
+      {selectedProject ? (
+        <main className="container project-detail-page">
+          <button
+            type="button"
+            className="btn btn-outline inline-icon back-btn"
+            onClick={closeProjectPage}
+          >
+            <ArrowLeft size={16} /> Kembali ke Daftar Proyek
+          </button>
 
-      {/* About Section */}
-      <section id="about" className="section">
-        <div className="container">
-          <h2 className="section-title">Profil Singkat</h2>
-          <div className="about-grid">
-            <div className="about-text">
-              <p>
-                Profesional di bidang Building Monitoring System (BMS) dan
-                Building Automation System (BAS) dengan pengalaman langsung di
-                lapangan maupun administrasi proyek. Terampil dalam instalasi,
-                penarikan kabel, perakitan panel DDC, serta document control
-                lintas proyek.
-              </p>
-              <p>
-                Mampu bekerja secara mandiri maupun dalam tim, beradaptasi cepat
-                pada peran ganda, dan memastikan kesesuaian antara desain teknis
-                dengan kondisi aktual di lapangan.
-              </p>
+          <div className="bento-card project-detail-header">
+            <div className="project-meta-top mono">
+              <span>{selectedProject.role}</span>
+              <span>{selectedProject.year}</span>
             </div>
-            <div className="about-stats">
-              <div className="stat-card">
-                <h3>BMS/BAS</h3>
-                <p>Fokus Bidang</p>
-              </div>
-              <div className="stat-card">
-                <h3>S1</h3>
-                <p>Teknik Elektro</p>
-              </div>
-              <div className="stat-card">
-                <h3>Bintaro</h3>
-                <p>Indonesia</p>
-              </div>
+            <h1>{selectedProject.title}</h1>
+            <div className="project-tags">
+              {selectedProject.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Experience Section */}
-      <section id="experience" className="section section-alt">
-        <div className="container">
-          <h2 className="section-title">Pengalaman Kerja</h2>
+          <div className="project-detail-grid">
+            <div className="bento-card">
+              <span className="mono card-label">PENJELASAN &amp; JOBDESK</span>
+              {selectedProject.jobdesk ? (
+                <ul className="detail-jobdesk-list">
+                  {selectedProject.jobdesk.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="detail-desc">{selectedProject.description}</p>
+              )}
+            </div>
 
-          <div className="timeline">
-            <article className="timeline-card">
-              <div className="timeline-header">
-                <div>
-                  <h3>PT. Gama Alfa Solusindo</h3>
-                  <p className="company-sub">
-                    Building Monitoring System (BMS) &amp; Building Automation
-                    System (BAS)
-                  </p>
-                </div>
-                <span className="timeline-date">Jan 2026 – Sekarang</span>
+            <div className="bento-card">
+              <span className="mono card-label">
+                DOKUMENTASI ({selectedProject.images.length} FOTO)
+              </span>
+              <div className="carousel">
+                {selectedProject.images.length > 0 ? (
+                  <>
+                    <div className="carousel-viewport">
+                      <img
+                        src={selectedProject.images[slideIndex].url}
+                        alt={selectedProject.images[slideIndex].caption}
+                        className="carousel-img"
+                      />
+                      {selectedProject.images.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            className="carousel-btn carousel-prev"
+                            onClick={() =>
+                              setSlideIndex(
+                                (prev) =>
+                                  (prev - 1 + selectedProject.images.length) %
+                                  selectedProject.images.length
+                              )
+                            }
+                            aria-label="Foto Sebelumnya"
+                          >
+                            <ChevronLeft size={20} />
+                          </button>
+                          <button
+                            type="button"
+                            className="carousel-btn carousel-next"
+                            onClick={() =>
+                              setSlideIndex(
+                                (prev) =>
+                                  (prev + 1) % selectedProject.images.length
+                              )
+                            }
+                            aria-label="Foto Berikutnya"
+                          >
+                            <ChevronRight size={20} />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                    <p className="carousel-caption">
+                      {selectedProject.images[slideIndex].caption}
+                    </p>
+                    <div className="carousel-footer">
+                      <span className="carousel-counter mono">
+                        {slideIndex + 1} / {selectedProject.images.length}
+                      </span>
+                      <div className="carousel-dots">
+                        {selectedProject.images.map((_, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            className={`carousel-dot ${
+                              idx === slideIndex ? "active" : ""
+                            }`}
+                            onClick={() => setSlideIndex(idx)}
+                            aria-label={`Pilih foto ${idx + 1}`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    {selectedProject.images.length > 1 && (
+                      <div className="carousel-thumbs">
+                        {selectedProject.images.map((img, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            className={`carousel-thumb-btn ${
+                              idx === slideIndex ? "active" : ""
+                            }`}
+                            onClick={() => setSlideIndex(idx)}
+                            aria-label={img.caption}
+                            title={img.caption}
+                          >
+                            <img src={img.url} alt={img.caption} />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="carousel-empty">
+                    Belum ada foto dokumentasi di folder{" "}
+                    <code>{selectedProject.folderName}/</code>. Tambahkan file
+                    gambar (.jpg, .png, .webp) ke folder tersebut.
+                  </div>
+                )}
               </div>
+            </div>
+          </div>
+        </main>
+      ) : (
+      <main className="container main-stack">
+        {/* Bento Hero Grid */}
+        <section id="home" className="bento-grid">
+          <div className="bento-card bento-hero">
+            <div className="availability-pill mono">
+              <span className="status-dot" />
+              BMS / BAS · Site Supervisor &amp; Project Admin
+            </div>
+            <h1>Anshar Naufal Moeri</h1>
+            <p className="bento-lead">
+              Menghubungkan desain teknis dengan eksekusi presisi di lapangan—dari
+              perakitan panel DDC, terminasi sensor, Testing &amp; Commissioning
+              (IST), hingga document control lintas proyek.
+            </p>
+            <div className="bento-actions">
+              <a href="#projects" className="btn btn-primary inline-icon">
+                Lihat Dokumentasi <ArrowUpRight size={16} />
+              </a>
+              <a href="#contact" className="btn btn-outline">
+                Hubungi Saya
+              </a>
+            </div>
+          </div>
 
-              <div className="role-block">
-                <div className="role-header">
+          <div className="bento-side">
+            <div className="bento-card bento-mini">
+              <span className="mini-label mono inline-icon">
+                <MapPin size={13} /> LOKASI
+              </span>
+              <strong>Bintaro, Indonesia</strong>
+              <p>Siap untuk proyek lapangan &amp; koordinasi tim.</p>
+            </div>
+
+            <div className="bento-card bento-mini">
+              <span className="mini-label mono inline-icon">
+                <GraduationCap size={14} /> PENDIDIKAN
+              </span>
+              <strong>S1 Teknik Elektro</strong>
+              <p>Telkom University · 2021 – 2026</p>
+            </div>
+          </div>
+
+          <div className="bento-card bento-pillar">
+            <Cpu size={18} className="pillar-icon" />
+            <h3>Panel DDC &amp; Sensor</h3>
+            <p>Perakitan panel, penarikan kabel, dan terminasi presisi.</p>
+          </div>
+
+          <div className="bento-card bento-pillar">
+            <Wrench size={18} className="pillar-icon" />
+            <h3>Testing &amp; IST</h3>
+            <p>Commissioning, integrasi sistem, dan preventive maintenance.</p>
+          </div>
+
+          <div className="bento-card bento-pillar">
+            <FileCheck2 size={18} className="pillar-icon" />
+            <h3>Document Control</h3>
+            <p>Cross-check shop drawing dengan kondisi aktual lapangan.</p>
+          </div>
+        </section>
+
+        {/* Experience Section */}
+        <section id="experience" className="block-section">
+          <div className="block-head">
+            <span className="mono block-kicker">01 / PENGALAMAN</span>
+            <h2>Pengalaman Kerja</h2>
+          </div>
+
+          <div className="bento-card exp-card">
+            <div className="exp-top">
+              <div>
+                <h3>PT. Gama Alfa Solusindo</h3>
+                <p className="exp-sub">
+                  Building Monitoring System (BMS) &amp; Building Automation
+                  System (BAS)
+                </p>
+              </div>
+              <span className="mono pill-date">Jan 2026 – Sekarang</span>
+            </div>
+
+            <div className="exp-roles">
+              <div className="role-row">
+                <div className="role-title">
                   <h4>Project Administrator</h4>
-                  <span>Jun 2026 – Sekarang</span>
+                  <span className="mono">Jun 2026 – Sekarang</span>
                 </div>
                 <ul>
                   <li>
@@ -214,10 +616,10 @@ export default function App() {
                 </ul>
               </div>
 
-              <div className="role-block">
-                <div className="role-header">
+              <div className="role-row">
+                <div className="role-title">
                   <h4>Site Supervisor</h4>
-                  <span>Jan 2026 – Jun 2026</span>
+                  <span className="mono">Jan 2026 – Jun 2026</span>
                 </div>
                 <ul>
                   <li>
@@ -240,21 +642,23 @@ export default function App() {
                   </li>
                 </ul>
               </div>
-            </article>
+            </div>
+          </div>
 
-            <article className="timeline-card">
-              <div className="timeline-header">
-                <div>
-                  <h3>PT. Epcon Multi Guna</h3>
-                  <p className="company-sub">Smart Home &amp; IoT Solutions</p>
-                </div>
-                <span className="timeline-date">Apr 2024 – Agu 2024</span>
+          <div className="bento-card exp-card">
+            <div className="exp-top">
+              <div>
+                <h3>PT. Epcon Multi Guna</h3>
+                <p className="exp-sub">Smart Home &amp; IoT Solutions</p>
               </div>
+              <span className="mono pill-date">Apr 2024 – Agu 2024</span>
+            </div>
 
-              <div className="role-block">
-                <div className="role-header">
+            <div className="exp-roles">
+              <div className="role-row">
+                <div className="role-title">
                   <h4>Intern — Market Research</h4>
-                  <span>Apr 2024 – Agu 2024</span>
+                  <span className="mono">Apr 2024 – Agu 2024</span>
                 </div>
                 <ul>
                   <li>
@@ -272,40 +676,84 @@ export default function App() {
                   </li>
                 </ul>
               </div>
-            </article>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="section">
-        <div className="container">
-          <h2 className="section-title">Proyek yang Pernah Dikerjakan</h2>
-
-          <div className="filter-buttons">
-            <button
-              className={`filter-btn ${filter === "all" ? "active" : ""}`}
-              onClick={() => setFilter("all")}
-            >
-              Semua
-            </button>
-            <button
-              className={`filter-btn ${filter === "bms" ? "active" : ""}`}
-              onClick={() => setFilter("bms")}
-            >
-              BMS / BAS
-            </button>
+        {/* Projects Section */}
+        <section id="projects" className="block-section">
+          <div className="block-head">
+            <span className="mono block-kicker">02 / PROYEK</span>
+            <h2>Proyek &amp; Dokumentasi</h2>
           </div>
 
-          <div className="projects-grid">
-            {filteredProjects.map((project) => (
-              <article key={project.id} className="project-card">
-                <div className="project-thumb">{project.thumb}</div>
-                <div className="project-body">
-                  <h3>{project.title}</h3>
-                  {project.role && (
-                    <p className="project-role">{project.role}</p>
+          <div
+            className="projects-carousel-wrapper"
+            onMouseEnter={() => setIsCarouselPaused(true)}
+            onMouseLeave={() => setIsCarouselPaused(false)}
+            onTouchStart={(e) => {
+              setIsCarouselPaused(true);
+              handleProjectTouchStart(e);
+            }}
+            onTouchEnd={(e) => {
+              handleProjectTouchEnd(e);
+              setIsCarouselPaused(false);
+            }}
+          >
+            {PROJECTS.length > 1 && (
+              <button
+                type="button"
+                className="projects-nav-btn projects-nav-prev"
+                onClick={prevProjectSlide}
+                aria-label="Proyek Sebelumnya"
+              >
+                <ChevronLeft size={20} />
+              </button>
+            )}
+
+            <div className="projects-carousel-viewport">
+              <div
+                className={`projects-track ${
+                  isTrackTransitioning ? "is-animating" : ""
+                }`}
+                style={{ "--slide-index": projectSlideIndex }}
+                onTransitionEnd={handleTrackTransitionEnd}
+              >
+                {trackProjects.map((project, idx) => (
+                  <div key={`${project.id}-${idx}`} className="project-slide">
+                    <article
+                      className="bento-card project-card project-card-clickable"
+                      onClick={() => openProjectPage(project)}
+                    >
+                <div className="project-thumb">
+                  {project.logo ? (
+                    <img
+                      src={project.logo}
+                      alt={`Logo ${project.title}`}
+                      className="project-logo-img"
+                    />
+                  ) : project.images.length > 0 ? (
+                    <img
+                      src={project.images[0].url}
+                      alt={project.images[0].caption}
+                      className="project-thumb-img"
+                    />
+                  ) : (
+                    <span className="mono project-thumb-placeholder">
+                      {project.thumb}
+                    </span>
                   )}
+                  <span className="project-photo-badge mono inline-icon">
+                    <Camera size={12} /> {project.images.length}
+                  </span>
+                </div>
+
+                <div className="project-body">
+                  <div className="project-meta-top mono">
+                    <span>{project.role}</span>
+                    <span>{project.year}</span>
+                  </div>
+                  <h3>{project.title}</h3>
                   {project.jobdesk ? (
                     <ul className="project-jobdesk">
                       {project.jobdesk.map((item, idx) => (
@@ -313,31 +761,65 @@ export default function App() {
                       ))}
                     </ul>
                   ) : (
-                    <p>{project.description}</p>
+                    <p className="project-desc">{project.description}</p>
                   )}
-                  <div className="project-tags">
-                    {project.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </div>
-                  <div className="project-links">
-                    <a href="#contact">Detail Proyek</a>
+                  <div className="project-footer">
+                    <div className="project-tags">
+                      {project.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </article>
-            ))}
-          </div>
-        </div>
-      </section>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-      {/* Skills Section */}
-      <section id="skills" className="section section-alt">
-        <div className="container">
-          <h2 className="section-title">Keahlian</h2>
-          <div className="skills-grid">
-            <div className="skill-card">
-              <h3>Teknis</h3>
-              <div className="skill-tags">
+            {PROJECTS.length > 1 && (
+              <button
+                type="button"
+                className="projects-nav-btn projects-nav-next"
+                onClick={nextProjectSlide}
+                aria-label="Proyek Berikutnya"
+              >
+                <ChevronRight size={20} />
+              </button>
+            )}
+          </div>
+
+          {PROJECTS.length > 1 && (
+            <div className="projects-carousel-dots">
+              {PROJECTS.map((project, idx) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  className={`carousel-dot ${
+                    idx === projectSlideIndex % PROJECTS.length ? "active" : ""
+                  }`}
+                  onClick={() => {
+                    setIsTrackTransitioning(true);
+                    setProjectSlideIndex(idx);
+                  }}
+                  aria-label={`Tampilkan mulai proyek ${idx + 1}`}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Skills & Organization */}
+        <section id="skills" className="block-section">
+          <div className="block-head">
+            <span className="mono block-kicker">03 / KEAHLIAN &amp; ORGANISASI</span>
+            <h2>Kompetensi &amp; Kepemimpinan</h2>
+          </div>
+
+          <div className="skills-bento">
+            <div className="bento-card">
+              <h3 className="card-label mono">TEKNIS</h3>
+              <div className="tag-cloud">
                 <span>BMS / BAS</span>
                 <span>Panel DDC</span>
                 <span>Instalasi Sensor</span>
@@ -349,165 +831,152 @@ export default function App() {
                 <span>Microsoft Office</span>
               </div>
             </div>
-            <div className="skill-card">
-              <h3>Soft Skills</h3>
-              <div className="skill-tags">
+
+            <div className="bento-card">
+              <h3 className="card-label mono">SOFT SKILLS &amp; BAHASA</h3>
+              <div className="tag-cloud">
                 <span>Kepemimpinan</span>
                 <span>Teamwork</span>
                 <span>Adaptif</span>
                 <span>Analitis</span>
                 <span>Problem Solving</span>
+                <span>Indonesia (Native)</span>
+                <span>Inggris (Intermediate)</span>
               </div>
             </div>
-            <div className="skill-card">
-              <h3>Bahasa</h3>
-              <div className="skill-tags">
-                <span>Bahasa Indonesia (Native)</span>
-                <span>
-                  Bahasa Inggris (Intermediate — Listening &amp; Reading
-                  proficient)
-                </span>
+
+            <div className="bento-card">
+              <h3 className="card-label mono">ORGANISASI</h3>
+              <div className="org-list">
+                <div>
+                  <strong>Kepala Departemen Logistik</strong>
+                  <p>BPH KMTE · 2024 – 2025</p>
+                </div>
+                <div>
+                  <strong>Kepala Divisi Logistik</strong>
+                  <p>Parwis KMTE · 2023 – 2024</p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Education & Organization Section */}
-      <section id="education" className="section">
-        <div className="container">
-          <h2 className="section-title">Pendidikan &amp; Organisasi</h2>
-          <div className="edu-org-grid">
-            <div className="edu-card">
-              <span className="badge">Pendidikan</span>
-              <h3>S1 Teknik Elektro</h3>
-              <p className="edu-place">Telkom University</p>
-              <p className="edu-date">2021 – 2026</p>
-            </div>
+        {/* Contact Section */}
+        <section id="contact" className="block-section">
+          <div className="block-head">
+            <span className="mono block-kicker">04 / KONTAK</span>
+            <h2>Mari Terhubung</h2>
+          </div>
 
-            <div className="edu-card">
-              <span className="badge">Organisasi</span>
-              <h3>Kepala Departemen Logistik</h3>
-              <p className="edu-place">
-                BPH KMTE – Keluarga Mahasiswa Teknik Elektro
+          <div className="contact-bento">
+            <div className="bento-card contact-links-card">
+              <p className="contact-desc">
+                Terbuka untuk diskusi proyek BMS/BAS, kolaborasi, maupun peluang
+                karier baru.
               </p>
-              <p className="edu-date">2024 – 2025</p>
+              <a
+                href="mailto:ansharnaufalmoeri@gmail.com"
+                className="contact-row"
+              >
+                <Mail size={16} />
+                <span>ansharnaufalmoeri@gmail.com</span>
+              </a>
+              <a href="tel:+6281243488011" className="contact-row">
+                <Phone size={16} />
+                <span>+62 812-4348-8011</span>
+              </a>
+              <a
+                href="https://linkedin.com/in/ansharnaufalmoeri"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-row"
+              >
+                <Globe size={16} />
+                <span>linkedin.com/in/ansharnaufalmoeri</span>
+              </a>
             </div>
 
-            <div className="edu-card">
-              <span className="badge">Organisasi</span>
-              <h3>Kepala Divisi Logistik</h3>
-              <p className="edu-place">Parwis KMTE – Parade Wisuda KMTE</p>
-              <p className="edu-date">2023 – 2024</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="section section-alt">
-        <div className="container contact-container">
-          <h2 className="section-title">Hubungi Saya</h2>
-          <p className="contact-desc">
-            Terbuka untuk diskusi proyek BMS/BAS, kolaborasi, maupun peluang
-            karier.
-          </p>
-
-          <div className="contact-info-grid">
-            <a
-              href="mailto:ansharnaufalmoeri@gmail.com"
-              className="contact-info-card"
+            <form
+              onSubmit={handleSubmit}
+              className="bento-card contact-form"
+              noValidate
             >
-              <span>Email</span>
-              <strong>ansharnaufalmoeri@gmail.com</strong>
-            </a>
-            <a href="tel:+6281243488011" className="contact-info-card">
-              <span>Telepon / WhatsApp</span>
-              <strong>+62 812-4348-8011</strong>
-            </a>
-            <a
-              href="https://linkedin.com/in/ansharnaufalmoeri"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-info-card"
-            >
-              <span>LinkedIn</span>
-              <strong>linkedin.com/in/ansharnaufalmoeri</strong>
-            </a>
+              <div className="form-group">
+                <label htmlFor="name">Nama</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Nama lengkap Anda"
+                  value={formData.name}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="email@contoh.com"
+                  value={formData.email}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="message">Pesan</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tulis pesan Anda..."
+                  value={formData.message}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <button type="submit" className="btn btn-primary inline-icon">
+                <Send size={15} /> Kirim Pesan
+              </button>
+              <p
+                className={`form-status ${formStatus.type}`}
+                aria-live="polite"
+              >
+                {formStatus.text}
+              </p>
+            </form>
           </div>
+        </section>
+      </main>
+      )}
 
-          <form onSubmit={handleSubmit} className="contact-form" noValidate>
-            <div className="form-group">
-              <label htmlFor="name">Nama</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Nama lengkap Anda"
-                value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
-                required
-              />
-            </div>
-            <div className="form-group">
-              <label htmlFor="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="email@contoh.com"
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-                required
-              />
-            </div>
-            <div className="form-group">
-              <label htmlFor="message">Pesan</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                placeholder="Tulis pesan Anda..."
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
-                required
-              />
-            </div>
-            <button type="submit" className="btn btn-primary">
-              Kirim Pesan
-            </button>
-            <p className={`form-status ${formStatus.type}`} aria-live="polite">
-              {formStatus.text}
-            </p>
-          </form>
-        </div>
-      </section>
-
-      {/* Footer */}
       <footer className="footer">
-        <div className="container footer-content">
-          <p>
-            &copy; {new Date().getFullYear()} Anshar Naufal Moeri · Bintaro,
-            Indonesia.
-          </p>
-          <div className="social-links">
-            <a href="mailto:ansharnaufalmoeri@gmail.com">Email</a>
-            <a
-              href="https://linkedin.com/in/ansharnaufalmoeri"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-          </div>
+        <div className="container footer-inner">
+          <span className="mono">
+            &copy; {new Date().getFullYear()} Anshar Naufal Moeri
+          </span>
+          <span className="mono">Bintaro, Indonesia</span>
         </div>
       </footer>
-    </>
+
+      {showScrollTop && (
+        <button
+          type="button"
+          className="scroll-top-btn"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Kembali ke atas"
+        >
+          <ArrowUp size={18} />
+        </button>
+      )}
+    </div>
   );
 }
