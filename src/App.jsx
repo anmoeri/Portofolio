@@ -13,6 +13,7 @@ import {
   Mail,
   MapPin,
   Phone,
+  Printer,
   Send,
   Wrench,
 } from "lucide-react";
@@ -56,6 +57,25 @@ const appleBinusMedia = getProjectMedia("Apple Developer Academy @ BINUS");
 const briDcimMedia = getProjectMedia("PT Bank Rakyat Indonesia ( DCIM )");
 const pdgMedia = getProjectMedia("Princeton Digital Group (All Site)");
 
+const JOBDESK_BY_ROLE = {
+  "Site Supervisor": [
+    "Instalasi perangkat sistem BMS / BAS, penarikan kabel, dan terminasi sensor di seluruh site sesuai standar data center.",
+    "Testing & Commissioning serta preventive maintenance untuk menjaga keandalan sistem.",
+  ],
+  "Project Administrator": [
+    "Mengelola document control seluruh proyek yang berjalan, memastikan kelengkapan dan keakuratan dokumen teknis.",
+    "Melakukan cross-check posisi sensor antara shop drawing dengan kondisi aktual di lapangan untuk memastikan kesesuaian instalasi.",
+  ],
+  "Site Supervisor & Project Administrator": [
+    "Melakukan penarikan kabel dan instalasi komponen sistem BMS/BAS di lapangan sesuai spesifikasi teknis proyek.",
+    "Merakit panel DDC (Direct Digital Control) dan melakukan terminasi sensor serta perangkat terkait dengan akurasi tinggi.",
+    "Melaksanakan preventive maintenance berkala untuk memastikan keandalan dan performa sistem berjalan optimal.",
+    "Melakukan Testing & Commissioning serta IST (Integrated Systems Testing) untuk memastikan seluruh sistem terintegrasi dan berfungsi sesuai standar proyek.",
+    "Mengelola document control seluruh proyek yang berjalan, memastikan kelengkapan dan keakuratan dokumen teknis.",
+    "Melakukan cross-check posisi sensor antara shop drawing dengan kondisi aktual di lapangan untuk memastikan kesesuaian instalasi.",
+  ],
+};
+
 const PROJECTS = [
   {
     id: 1,
@@ -67,10 +87,7 @@ const PROJECTS = [
     title: "British School Jakarta, Middle Years",
     role: "Site Supervisor",
     year: "2026",
-    jobdesk: [
-      "Merakit panel DDC (Direct Digital Control) dan melakukan terminasi sensor serta perangkat terkait dengan akurasi tinggi.",
-      "Melakukan Testing & Commissioning serta IST (Integrated Systems Testing) untuk memastikan seluruh sistem terintegrasi dan berfungsi sesuai standar proyek.",
-    ],
+    jobdesk: JOBDESK_BY_ROLE["Site Supervisor"],
     tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning", "IST"],
   },
   {
@@ -81,13 +98,17 @@ const PROJECTS = [
     images: permataMedia.images,
     thumb: "Permata Bank",
     title: "Permata Bank",
-    role: "Site Supervisor",
+    role: "Site Supervisor & Project Administrator",
     year: "2026",
-    jobdesk: [
-      "Instalasi, penarikan kabel, dan terminasi perangkat sistem BMS / BAS sesuai standar teknis proyek.",
-      "Testing & Commissioning serta memastikan sistem monitoring dan otomasi gedung berjalan optimal.",
+    jobdesk: JOBDESK_BY_ROLE["Site Supervisor & Project Administrator"],
+    tags: [
+      "BMS / BAS",
+      "Panel DDC",
+      "Testing & Commissioning",
+      "Document Control",
+      "Shop Drawing",
+      "Microsoft Office",
     ],
-    tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning"],
   },
   {
     id: 5,
@@ -99,10 +120,7 @@ const PROJECTS = [
     title: "Apple Developer Academy @ S-Quantum Engine",
     role: "Site Supervisor",
     year: "2026",
-    jobdesk: [
-      "Instalasi perangkat sistem BMS / BAS, penarikan kabel, dan terminasi sensor sesuai spesifikasi teknis proyek.",
-      "Testing & Commissioning untuk memastikan integrasi sistem berjalan sesuai standar.",
-    ],
+    jobdesk: JOBDESK_BY_ROLE["Site Supervisor"],
     tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning"],
   },
   {
@@ -115,10 +133,7 @@ const PROJECTS = [
     title: "Apple Developer Academy @ Universitas Ciputra",
     role: "Site Supervisor",
     year: "2026",
-    jobdesk: [
-      "Instalasi perangkat sistem BMS / BAS, penarikan kabel, dan terminasi sensor sesuai spesifikasi teknis proyek.",
-      "Testing & Commissioning untuk memastikan integrasi sistem berjalan sesuai standar.",
-    ],
+    jobdesk: JOBDESK_BY_ROLE["Site Supervisor"],
     tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning"],
   },
   {
@@ -131,10 +146,7 @@ const PROJECTS = [
     title: "Apple Developer Academy @ BINUS",
     role: "Site Supervisor",
     year: "2026",
-    jobdesk: [
-      "Instalasi perangkat sistem BMS / BAS, penarikan kabel, dan terminasi sensor sesuai spesifikasi teknis proyek.",
-      "Testing & Commissioning untuk memastikan integrasi sistem berjalan sesuai standar.",
-    ],
+    jobdesk: JOBDESK_BY_ROLE["Site Supervisor"],
     tags: ["BMS / BAS", "Panel DDC", "Testing & Commissioning"],
   },
   {
@@ -145,13 +157,17 @@ const PROJECTS = [
     images: briDcimMedia.images,
     thumb: "PT Bank Rakyat Indonesia ( DCIM )",
     title: "PT Bank Rakyat Indonesia ( DCIM )",
-    role: "Site Supervisor",
+    role: "Site Supervisor & Project Administrator",
     year: "2026",
-    jobdesk: [
-      "Instalasi perangkat sistem Data Center Infrastructure Management (DCIM) / BMS, penarikan kabel, dan terminasi sensor.",
-      "Testing & Commissioning untuk memastikan sistem monitoring data center berjalan optimal.",
+    jobdesk: JOBDESK_BY_ROLE["Site Supervisor & Project Administrator"],
+    tags: [
+      "DCIM",
+      "BMS / BAS",
+      "Testing & Commissioning",
+      "Document Control",
+      "Shop Drawing",
+      "Microsoft Office",
     ],
-    tags: ["DCIM", "BMS / BAS", "Testing & Commissioning"],
   },
   {
     id: 9,
@@ -163,10 +179,7 @@ const PROJECTS = [
     title: "Princeton Digital Group (All Site)",
     role: "Site Supervisor",
     year: "2026",
-    jobdesk: [
-      "Instalasi perangkat sistem BMS / BAS, penarikan kabel, dan terminasi sensor di seluruh site sesuai standar data center.",
-      "Testing & Commissioning serta preventive maintenance untuk menjaga keandalan sistem.",
-    ],
+    jobdesk: JOBDESK_BY_ROLE["Site Supervisor"],
     tags: ["BMS / BAS", "Data Center", "Testing & Commissioning"],
   },
   {
@@ -179,9 +192,7 @@ const PROJECTS = [
     title: "Preventive Maintenance Sistem BMS / BAS",
     role: "Site Supervisor",
     year: "2026",
-    jobdesk: [
-      "Melaksanakan preventive maintenance berkala pada perangkat BMS/BAS, sensor, dan panel DDC untuk memastikan keandalan serta performa sistem berjalan optimal.",
-    ],
+    jobdesk: JOBDESK_BY_ROLE["Site Supervisor"],
     tags: ["BMS / BAS", "Preventive Maintenance", "Panel DDC"],
   },
   {
@@ -194,9 +205,8 @@ const PROJECTS = [
     title: "Document Control & Cross-Check Shop Drawing",
     role: "Project Administrator",
     year: "2026",
-    description:
-      "Pengelolaan dokumen teknis lintas proyek serta verifikasi posisi sensor antara shop drawing dengan kondisi aktual di lapangan.",
-    tags: ["Document Control", "Shop Drawing"],
+    jobdesk: JOBDESK_BY_ROLE["Project Administrator"],
+    tags: ["Document Control", "Shop Drawing", "Microsoft Office"],
   },
 ];
 
@@ -216,6 +226,7 @@ export default function App() {
     email: "",
     message: "",
   });
+  const [isSending, setIsSending] = useState(false);
   const [formStatus, setFormStatus] = useState({ text: "", type: "" });
 
   useEffect(() => {
@@ -282,6 +293,13 @@ export default function App() {
   const closeProjectPage = () => {
     window.location.hash = "projects";
     setActiveProjectId(null);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document
+          .getElementById("projects")
+          ?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
   };
 
   const trackProjects = [...PROJECTS, ...PROJECTS];
@@ -340,18 +358,52 @@ export default function App() {
     setTouchStartX(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const { name, email, message } = formData;
     if (!name.trim() || !email.trim() || !message.trim()) {
       setFormStatus({ text: "Harap lengkapi semua kolom.", type: "error" });
       return;
     }
-    setFormStatus({
-      text: `Terima kasih, ${name.trim()}. Pesan Anda siap dikirim (simulasi).`,
-      type: "success",
-    });
-    setFormData({ name: "", email: "", message: "" });
+
+    setIsSending(true);
+    setFormStatus({ text: "Mengirim pesan...", type: "" });
+
+    try {
+      const response = await fetch(
+        "https://formsubmit.co/ajax/ansharnaufalmoeri@gmail.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            message: message.trim(),
+            _subject: `Pesan Portofolio dari ${name.trim()}`,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Gagal mengirim pesan");
+      }
+
+      setFormStatus({
+        text: `Terima kasih, ${name.trim()}. Pesan Anda telah terkirim ke email saya.`,
+        type: "success",
+      });
+      setFormData({ name: "", email: "", message: "" });
+    } catch {
+      setFormStatus({
+        text: "Maaf, terjadi kendala saat mengirim pesan. Silakan coba lagi atau hubungi via Email/WhatsApp.",
+        type: "error",
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -538,6 +590,13 @@ export default function App() {
               <a href="#contact" className="btn btn-outline">
                 Hubungi Saya
               </a>
+              <button
+                type="button"
+                className="btn btn-outline inline-icon"
+                onClick={() => window.print()}
+              >
+                <Printer size={15} /> Cetak / Simpan PDF
+              </button>
             </div>
           </div>
 
@@ -755,11 +814,18 @@ export default function App() {
                   </div>
                   <h3>{project.title}</h3>
                   {project.jobdesk ? (
-                    <ul className="project-jobdesk">
-                      {project.jobdesk.map((item, idx) => (
-                        <li key={idx}>{item}</li>
-                      ))}
-                    </ul>
+                    <div className="project-jobdesk-wrap">
+                      <ul className="project-jobdesk">
+                        {project.jobdesk.slice(0, 2).map((item, i) => (
+                          <li key={i}>{item}</li>
+                        ))}
+                      </ul>
+                      {project.jobdesk.length > 2 && (
+                        <span className="project-more-hint mono">
+                          +{project.jobdesk.length - 2} jobdesk lainnya
+                        </span>
+                      )}
+                    </div>
                   ) : (
                     <p className="project-desc">{project.description}</p>
                   )}
@@ -943,8 +1009,12 @@ export default function App() {
                   required
                 />
               </div>
-              <button type="submit" className="btn btn-primary inline-icon">
-                <Send size={15} /> Kirim Pesan
+              <button
+                type="submit"
+                className="btn btn-primary inline-icon"
+                disabled={isSending}
+              >
+                <Send size={15} /> {isSending ? "Mengirim..." : "Kirim Pesan"}
               </button>
               <p
                 className={`form-status ${formStatus.type}`}

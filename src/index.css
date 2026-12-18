@@ -566,11 +566,29 @@ a {
   flex: 1;
 }
 
-.project-jobdesk {
-  padding-left: 1.1rem;
+.project-jobdesk-wrap {
+  margin-bottom: 1rem;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.45rem;
+}
+
+.project-jobdesk-wrap .project-jobdesk {
+  margin-bottom: 0;
+  flex: 0;
+}
+
+.project-jobdesk li {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-more-hint {
+  font-size: 0.74rem;
+  color: var(--accent);
 }
 
 .project-footer {
@@ -1021,6 +1039,26 @@ a {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .topbar,
+  .bento-actions,
+  .projects-nav-btn,
+  .projects-carousel-dots,
+  .scroll-top-btn,
+  .contact-form {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .bento-card {
+    break-inside: avoid;
+    box-shadow: none !important;
   }
 }
 
