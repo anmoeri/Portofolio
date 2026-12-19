@@ -220,7 +220,9 @@ const PROJECTS = [
     title: "Preventive Maintenance Sistem BMS / BAS",
     role: "Site Supervisor",
     year: "2026",
-    jobdesk: JOBDESK_BY_ROLE["Site Supervisor"],
+    jobdesk: [
+      "Melaksanakan preventive maintenance berkala pada perangkat BMS/BAS, sensor, dan panel DDC untuk memastikan keandalan serta performa sistem berjalan optimal.",
+    ],
     tags: ["BMS / BAS", "Preventive Maintenance", "Panel DDC"],
   },
   {
