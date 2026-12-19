@@ -512,114 +512,111 @@ export default function App() {
 
             <div className="bento-card">
               {selectedProject.subprojects && !selectedSubproject ? (
-                <>
-                  <div className="subproject-header-row">
-                    <span className="mono card-label">
-                      PILIH PROYEK PREVENTIVE MAINTENANCE (
-                      {selectedProject.subprojects.length})
-                    </span>
-                    {selectedProject.subprojects.length > 3 && (
-                      <div className="subproject-nav">
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          onClick={() =>
-                            setSubprojectSlideIndex(
-                              (prev) =>
-                                (prev - 1 + selectedProject.subprojects.length) %
-                                selectedProject.subprojects.length
-                            )
-                          }
-                          aria-label="Proyek Sebelumnya"
-                        >
-                          <ChevronLeft size={16} />
-                        </button>
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          onClick={() =>
-                            setSubprojectSlideIndex(
-                              (prev) =>
-                                (prev + 1) % selectedProject.subprojects.length
-                            )
-                          }
-                          aria-label="Proyek Berikutnya"
-                        >
-                          <ChevronRight size={16} />
-                        </button>
+                (() => {
+                  const totalSubs = selectedProject.subprojects.length;
+                  const totalPages = Math.ceil(totalSubs / 3);
+                  const currentPage = subprojectSlideIndex % totalPages;
+                  const visibleSubs = selectedProject.subprojects.slice(
+                    currentPage * 3,
+                    currentPage * 3 + 3
+                  );
+
+                  return (
+                    <>
+                      <div className="subproject-header-row">
+                        <span className="mono card-label">
+                          PILIH PROYEK PREVENTIVE MAINTENANCE ({totalSubs})
+                        </span>
+                        {totalPages > 1 && (
+                          <div className="subproject-nav">
+                            <button
+                              type="button"
+                              className="icon-btn"
+                              onClick={() =>
+                                setSubprojectSlideIndex(
+                                  (prev) => (prev - 1 + totalPages) % totalPages
+                                )
+                              }
+                              aria-label="Halaman Sebelumnya"
+                            >
+                              <ChevronLeft size={16} />
+                            </button>
+                            <button
+                              type="button"
+                              className="icon-btn"
+                              onClick={() =>
+                                setSubprojectSlideIndex(
+                                  (prev) => (prev + 1) % totalPages
+                                )
+                              }
+                              aria-label="Halaman Berikutnya"
+                            >
+                              <ChevronRight size={16} />
+                            </button>
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                  <div
-                    className="subproject-list"
-                    onTouchStart={(e) =>
-                      setSubTouchStartX(e.touches[0].clientX)
-                    }
-                    onTouchEnd={(e) => {
-                      if (subTouchStartX === null) return;
-                      const diff =
-                        subTouchStartX - e.changedTouches[0].clientX;
-                      const len = selectedProject.subprojects.length;
-                      if (len > 3) {
-                        if (diff > 40) {
-                          setSubprojectSlideIndex((prev) => (prev + 1) % len);
-                        } else if (diff < -40) {
-                          setSubprojectSlideIndex(
-                            (prev) => (prev - 1 + len) % len
-                          );
+                      <div
+                        className="subproject-list"
+                        onTouchStart={(e) =>
+                          setSubTouchStartX(e.touches[0].clientX)
                         }
-                      }
-                      setSubTouchStartX(null);
-                    }}
-                  >
-                    {Array.from(
-                      {
-                        length: Math.min(
-                          3,
-                          selectedProject.subprojects.length
-                        ),
-                      },
-                      (_, i) =>
-                        selectedProject.subprojects[
-                          (subprojectSlideIndex + i) %
-                            selectedProject.subprojects.length
-                        ]
-                    ).map((sub) => (
-                      <button
-                        key={sub.name}
-                        type="button"
-                        className="subproject-item"
-                        onClick={() => {
-                          setSelectedSubproject(sub);
-                          setSlideIndex(0);
+                        onTouchEnd={(e) => {
+                          if (subTouchStartX === null) return;
+                          const diff =
+                            subTouchStartX - e.changedTouches[0].clientX;
+                          if (totalPages > 1) {
+                            if (diff > 40) {
+                              setSubprojectSlideIndex(
+                                (prev) => (prev + 1) % totalPages
+                              );
+                            } else if (diff < -40) {
+                              setSubprojectSlideIndex(
+                                (prev) => (prev - 1 + totalPages) % totalPages
+                              );
+                            }
+                          }
+                          setSubTouchStartX(null);
                         }}
                       >
-                        <div className="subproject-info">
-                          <strong>{sub.name}</strong>
-                          <span className="mono">
-                            {sub.images.length} Foto Dokumentasi
-                          </span>
+                        {visibleSubs.map((sub) => (
+                          <button
+                            key={sub.name}
+                            type="button"
+                            className="subproject-item"
+                            onClick={() => {
+                              setSelectedSubproject(sub);
+                              setSlideIndex(0);
+                            }}
+                          >
+                            <div className="subproject-info">
+                              <strong>{sub.name}</strong>
+                              <span className="mono">
+                                {sub.images.length} Foto Dokumentasi
+                              </span>
+                            </div>
+                            <ArrowUpRight size={18} />
+                          </button>
+                        ))}
+                      </div>
+                      {totalPages > 1 && (
+                        <div className="projects-carousel-dots">
+                          {Array.from({ length: totalPages }, (_, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              className={`carousel-dot ${
+                                idx === currentPage ? "active" : ""
+                              }`}
+                              onClick={() => setSubprojectSlideIndex(idx)}
+                              aria-label={`Halaman ${idx + 1}`}
+                            />
+                          ))}
                         </div>
-                        <ArrowUpRight size={18} />
-                      </button>
-                    ))}
-                  </div>
-                  {selectedProject.subprojects.length > 3 && (
-                    <div className="projects-carousel-dots">
-                      {selectedProject.subprojects.map((sub, idx) => (
-                        <button
-                          key={sub.name}
-                          type="button"
-                          className={`carousel-dot ${
-                            idx === subprojectSlideIndex ? "active" : ""
-                          }`}
-                          onClick={() => setSubprojectSlideIndex(idx)}
-                          aria-label={`Pilih proyek ${idx + 1}`}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </>
+                      )}
+                    </>
+                  );
+                })()
               ) : (
                 <>
                   {selectedProject.subprojects && selectedSubproject && (
