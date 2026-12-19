@@ -856,6 +856,72 @@ a {
   font-size: 0.94rem;
 }
 
+.subproject-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.subproject-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color var(--transition), background-color var(--transition),
+    transform var(--transition);
+}
+
+.subproject-item:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-hover);
+  transform: translateX(4px);
+}
+
+.subproject-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.subproject-info strong {
+  font-size: 0.94rem;
+}
+
+.subproject-info span {
+  font-size: 0.76rem;
+  color: var(--accent);
+}
+
+.subproject-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.subproject-back-btn {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.subproject-active-name {
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
 /* Modal & Carousel */
 .modal-backdrop {
   position: fixed;

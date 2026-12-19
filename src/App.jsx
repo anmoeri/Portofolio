@@ -26,6 +26,33 @@ const allProjectMedia = import.meta.glob(
   }
 );
 
+const pmSubfolderMedia = import.meta.glob(
+  "../Preventive Maintenance/*/*.{png,jpg,jpeg,webp,gif,svg,PNG,JPG,JPEG,WEBP,GIF,SVG}",
+  {
+    eager: true,
+    import: "default",
+  }
+);
+
+function getPmSubprojects() {
+  const map = new Map();
+  const prefix = "../Preventive Maintenance/";
+  for (const [path, url] of Object.entries(pmSubfolderMedia)) {
+    if (!path.startsWith(prefix)) continue;
+    const rest = path.slice(prefix.length);
+    const slashIdx = rest.indexOf("/");
+    if (slashIdx === -1) continue;
+    const folderName = rest.slice(0, slashIdx);
+    const fileName = rest.slice(slashIdx + 1);
+    const caption = fileName.replace(/\.[^/.]+$/, "") || "Dokumentasi";
+    if (!map.has(folderName)) map.set(folderName, []);
+    map.get(folderName).push({ url, caption });
+  }
+  return Array.from(map.entries()).map(([name, images]) => ({ name, images }));
+}
+
+const pmSubprojects = getPmSubprojects();
+
 function getProjectMedia(folderName) {
   let logo = null;
   const images = [];
@@ -188,6 +215,7 @@ const PROJECTS = [
     folderName: "Preventive Maintenance",
     logo: pmMedia.logo,
     images: pmMedia.images,
+    subprojects: pmSubprojects,
     thumb: "Preventive Maintenance",
     title: "Preventive Maintenance Sistem BMS / BAS",
     role: "Site Supervisor",
@@ -220,6 +248,7 @@ export default function App() {
     const match = window.location.hash.match(/^#project\/(\d+)$/);
     return match ? Number(match[1]) : null;
   });
+  const [selectedSubproject, setSelectedSubproject] = useState(null);
   const [slideIndex, setSlideIndex] = useState(0);
   const [formData, setFormData] = useState({
     name: "",
@@ -264,28 +293,31 @@ export default function App() {
   const selectedProject =
     PROJECTS.find((p) => p.id === activeProjectId) || null;
 
+  const activeImages = selectedProject?.subprojects
+    ? selectedSubproject?.images || []
+    : selectedProject?.images || [];
+
   useEffect(() => {
     if (!selectedProject) return;
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         closeProjectPage();
-      } else if (e.key === "ArrowRight" && selectedProject.images.length > 0) {
-        setSlideIndex((prev) => (prev + 1) % selectedProject.images.length);
-      } else if (e.key === "ArrowLeft" && selectedProject.images.length > 0) {
+      } else if (e.key === "ArrowRight" && activeImages.length > 0) {
+        setSlideIndex((prev) => (prev + 1) % activeImages.length);
+      } else if (e.key === "ArrowLeft" && activeImages.length > 0) {
         setSlideIndex(
-          (prev) =>
-            (prev - 1 + selectedProject.images.length) %
-            selectedProject.images.length
+          (prev) => (prev - 1 + activeImages.length) % activeImages.length
         );
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedProject]);
+  }, [selectedProject, activeImages.length]);
 
   const openProjectPage = (project) => {
     window.location.hash = `project/${project.id}`;
     setActiveProjectId(project.id);
+    setSelectedSubproject(null);
     setSlideIndex(0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -293,6 +325,7 @@ export default function App() {
   const closeProjectPage = () => {
     window.location.hash = "projects";
     setActiveProjectId(null);
+    setSelectedSubproject(null);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         document
@@ -473,98 +506,146 @@ export default function App() {
             </div>
 
             <div className="bento-card">
-              <span className="mono card-label">
-                DOKUMENTASI ({selectedProject.images.length} FOTO)
-              </span>
-              <div className="carousel">
-                {selectedProject.images.length > 0 ? (
-                  <>
-                    <div className="carousel-viewport">
-                      <img
-                        src={selectedProject.images[slideIndex].url}
-                        alt={selectedProject.images[slideIndex].caption}
-                        className="carousel-img"
-                      />
-                      {selectedProject.images.length > 1 && (
-                        <>
-                          <button
-                            type="button"
-                            className="carousel-btn carousel-prev"
-                            onClick={() =>
-                              setSlideIndex(
-                                (prev) =>
-                                  (prev - 1 + selectedProject.images.length) %
-                                  selectedProject.images.length
-                              )
-                            }
-                            aria-label="Foto Sebelumnya"
-                          >
-                            <ChevronLeft size={20} />
-                          </button>
-                          <button
-                            type="button"
-                            className="carousel-btn carousel-next"
-                            onClick={() =>
-                              setSlideIndex(
-                                (prev) =>
-                                  (prev + 1) % selectedProject.images.length
-                              )
-                            }
-                            aria-label="Foto Berikutnya"
-                          >
-                            <ChevronRight size={20} />
-                          </button>
-                        </>
-                      )}
+              {selectedProject.subprojects && !selectedSubproject ? (
+                <>
+                  <span className="mono card-label">
+                    PILIH PROYEK PREVENTIVE MAINTENANCE (
+                    {selectedProject.subprojects.length})
+                  </span>
+                  <div className="subproject-list">
+                    {selectedProject.subprojects.map((sub) => (
+                      <button
+                        key={sub.name}
+                        type="button"
+                        className="subproject-item"
+                        onClick={() => {
+                          setSelectedSubproject(sub);
+                          setSlideIndex(0);
+                        }}
+                      >
+                        <div className="subproject-info">
+                          <strong>{sub.name}</strong>
+                          <span className="mono">
+                            {sub.images.length} Foto Dokumentasi
+                          </span>
+                        </div>
+                        <ArrowUpRight size={18} />
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  {selectedProject.subprojects && selectedSubproject && (
+                    <div className="subproject-bar">
+                      <button
+                        type="button"
+                        className="btn btn-outline inline-icon subproject-back-btn"
+                        onClick={() => {
+                          setSelectedSubproject(null);
+                          setSlideIndex(0);
+                        }}
+                      >
+                        <ArrowLeft size={14} /> Pilih Proyek Lain
+                      </button>
+                      <strong className="subproject-active-name">
+                        {selectedSubproject.name}
+                      </strong>
                     </div>
-                    <p className="carousel-caption">
-                      {selectedProject.images[slideIndex].caption}
-                    </p>
-                    <div className="carousel-footer">
-                      <span className="carousel-counter mono">
-                        {slideIndex + 1} / {selectedProject.images.length}
-                      </span>
-                      <div className="carousel-dots">
-                        {selectedProject.images.map((_, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            className={`carousel-dot ${
-                              idx === slideIndex ? "active" : ""
-                            }`}
-                            onClick={() => setSlideIndex(idx)}
-                            aria-label={`Pilih foto ${idx + 1}`}
+                  )}
+                  <span className="mono card-label">
+                    DOKUMENTASI ({activeImages.length} FOTO)
+                  </span>
+                  <div className="carousel">
+                    {activeImages.length > 0 ? (
+                      <>
+                        <div className="carousel-viewport">
+                          <img
+                            src={activeImages[slideIndex].url}
+                            alt={activeImages[slideIndex].caption}
+                            className="carousel-img"
                           />
-                        ))}
-                      </div>
-                    </div>
-                    {selectedProject.images.length > 1 && (
-                      <div className="carousel-thumbs">
-                        {selectedProject.images.map((img, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            className={`carousel-thumb-btn ${
-                              idx === slideIndex ? "active" : ""
-                            }`}
-                            onClick={() => setSlideIndex(idx)}
-                            aria-label={img.caption}
-                            title={img.caption}
-                          >
-                            <img src={img.url} alt={img.caption} />
-                          </button>
-                        ))}
+                          {activeImages.length > 1 && (
+                            <>
+                              <button
+                                type="button"
+                                className="carousel-btn carousel-prev"
+                                onClick={() =>
+                                  setSlideIndex(
+                                    (prev) =>
+                                      (prev - 1 + activeImages.length) %
+                                      activeImages.length
+                                  )
+                                }
+                                aria-label="Foto Sebelumnya"
+                              >
+                                <ChevronLeft size={20} />
+                              </button>
+                              <button
+                                type="button"
+                                className="carousel-btn carousel-next"
+                                onClick={() =>
+                                  setSlideIndex(
+                                    (prev) => (prev + 1) % activeImages.length
+                                  )
+                                }
+                                aria-label="Foto Berikutnya"
+                              >
+                                <ChevronRight size={20} />
+                              </button>
+                            </>
+                          )}
+                        </div>
+                        <p className="carousel-caption">
+                          {activeImages[slideIndex].caption}
+                        </p>
+                        <div className="carousel-footer">
+                          <span className="carousel-counter mono">
+                            {slideIndex + 1} / {activeImages.length}
+                          </span>
+                          <div className="carousel-dots">
+                            {activeImages.map((_, idx) => (
+                              <button
+                                key={idx}
+                                type="button"
+                                className={`carousel-dot ${
+                                  idx === slideIndex ? "active" : ""
+                                }`}
+                                onClick={() => setSlideIndex(idx)}
+                                aria-label={`Pilih foto ${idx + 1}`}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        {activeImages.length > 1 && (
+                          <div className="carousel-thumbs">
+                            {activeImages.map((img, idx) => (
+                              <button
+                                key={idx}
+                                type="button"
+                                className={`carousel-thumb-btn ${
+                                  idx === slideIndex ? "active" : ""
+                                }`}
+                                onClick={() => setSlideIndex(idx)}
+                                aria-label={img.caption}
+                                title={img.caption}
+                              >
+                                <img src={img.url} alt={img.caption} />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <div className="carousel-empty">
+                        Belum ada foto dokumentasi di folder{" "}
+                        <code>{selectedProject.folderName}/</code>. Tambahkan
+                        file gambar (.jpg, .png, .webp) ke folder tersebut.
                       </div>
                     )}
-                  </>
-                ) : (
-                  <div className="carousel-empty">
-                    Belum ada foto dokumentasi di folder{" "}
-                    <code>{selectedProject.folderName}/</code>. Tambahkan file
-                    gambar (.jpg, .png, .webp) ke folder tersebut.
                   </div>
-                )}
-              </div>
+                </>
+              )}
             </div>
           </div>
         </main>
